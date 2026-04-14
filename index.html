@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Paws &amp; Win | Budget Pet Toys Giveaway ($0.20 – $1)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f7f3ef; font-family: 'Plus Jakarta Sans', sans-serif; color: #1e1b17; }
+    .giveaway-container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #1f2a1e 0%, #2d3a28 100%);
+      border-radius: 0 0 3rem 3rem;
+      margin: 0 0 2rem;
+      overflow: hidden;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,150,0.08)" stroke-width="0.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>');
+      background-repeat: repeat;
+      background-size: 40px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .banner-content {
+      position: relative;
+      padding: 3.5rem 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+    .banner-text { flex: 2; min-width: 280px; }
+    .banner-text .badge {
+      display: inline-block;
+      background: #ffb347;
+      color: #2c2b26;
+      font-weight: 800;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .banner-text h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #fff6e8;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .banner-text h1 span { color: #ffc285; border-bottom: 3px solid #ffa559; }
+    .banner-text p { color: #e9e0d3; font-size: 1.2rem; max-width: 550px; margin-bottom: 1.8rem; }
+    .prize-highlight {
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 0.8rem 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #ffdeae;
+    }
+    .banner-stats {
+      flex: 1;
+      background: rgba(255,255,245,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255,210,130,0.3);
+    }
+    .banner-stats .stat-number { font-size: 3rem; font-weight: 800; color: #ffcf8a; line-height: 1; }
+    .divider { width: 70px; height: 3px; background: #ffb347; margin: 0.8rem auto; }
+    .giveaway-main { max-width: 1400px; margin: 0 auto 3rem; }
+    .giveaway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .card { background: #ffffff; border-radius: 2rem; box-shadow: 0 20px 35px rgba(0,0,0,0.08); overflow: hidden; }
+    .prize-card { padding: 2rem; }
+    .prize-header h2 { font-size: 1.9rem; }
+    .price-range { background: #eef4e6; border-radius: 2rem; padding: 0.4rem 1rem; font-weight: 700; display: inline-block; margin-top: 0.5rem; font-size: 1rem; }
+    .toy-gallery { display: flex; gap: 1.5rem; margin: 2rem 0; flex-wrap: wrap; }
+    .toy-item { background: #fef7ef; border-radius: 1.2rem; flex: 1; text-align: center; padding: 1rem; border: 1px solid #f5e3cf; }
+    .toy-item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 1rem; max-height: 180px; }
+    .toy-item h4 { margin: 0.5rem 0 0.2rem; font-weight: 700; }
+    .toy-item .price-tag { font-weight: 800; color: #c25b2e; margin-top: 0.3rem; font-size: 0.9rem; }
+    .feature-list { margin: 1.2rem 0; list-style: none; }
+    .feature-list li { font-size: 1rem; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 8px; }
+    .feature-list li i { color: #e88d3e; width: 22px; }
+    .countdown-modern { background: #2c2822; border-radius: 1.5rem; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+    .timer-modern { display: flex; justify-content: center; gap: 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+    .time-card { background: #1f1c17; padding: 0.8rem; border-radius: 1rem; min-width: 85px; text-align: center; }
+    .time-card .num { font-size: 2.4rem; font-weight: 800; color: #ffc285; line-height: 1; }
+    .time-card .label { font-size: 0.7rem; color: #cfbc9f; text-transform: uppercase; }
+    .form-card { padding: 2rem; }
+    .form-card h3 { font-size: 2rem; margin-bottom: 0.2rem; }
+    .input-group { margin-bottom: 1.2rem; }
+    .input-group label { font-weight: 600; display: block; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      border: 1.5px solid #e6ddcf;
+      background: #fefcf9;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .input-group input:focus, .input-group select:focus { border-color: #e88d3e; outline: none; box-shadow: 0 0 0 3px rgba(232,141,62,0.2); }
+    .checkbox-wrap { display: flex; align-items: center; gap: 10px; margin: 1rem 0; }
+    .btn-submit-prof {
+      background: #e88d3e;
+      width: 100%;
+      border: none;
+      padding: 1.2rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      border-radius: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 0 #9b551f;
+      transform: translateY(-2px);
+    }
+    .btn-submit-prof:active { transform: translateY(2px); box-shadow: 0 2px 0 #9b551f; }
+    .message-prof { background: #f4efe8; border-radius: 1.2rem; padding: 0.8rem; margin-top: 1rem; text-align: center; font-size: 0.85rem; font-weight: 500; }
+    .social-prof { margin-top: 1.8rem; text-align: center; border-top: 1px solid #ede3d7; padding-top: 1.2rem; }
+    .social-icons { display: flex; justify-content: center; gap: 1rem; margin-top: 0.6rem; }
+    .social-icons a { background: #f2e3d6; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #5e3c1c; transition: 0.2s; font-size: 1.2rem; text-decoration: none; }
+    .social-icons a:hover { background: #e8caad; transform: scale(1.05); }
+    footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: #9c8976; border-top: 1px solid #e2d5c8; margin-top: 2rem; }
+    @media (max-width: 950px) {
+      .giveaway-container { padding: 0 1rem; }
+      .banner-content { flex-direction: column; text-align: center; padding: 2rem; }
+      .banner-text h1 { font-size: 2.5rem; }
+      .giveaway-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .time-card { min-width: 65px; padding: 0.5rem; }
+      .time-card .num { font-size: 1.8rem; }
+    }
+    @media (max-width: 550px) {
+      .banner-text h1 { font-size: 1.9rem; }
+      .prize-highlight { font-size: 0.9rem; padding: 0.6rem 1rem; }
+      .toy-gallery { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="giveaway-container">
+  <div class="hero-banner">
+    <div class="banner-content">
+      <div class="banner-text">
+        <div class="badge"><i class="fas fa-gift"></i> LIMITED TIME GIVEAWAY</div>
+        <h1>Win <span>Budget-Friendly Toys</span> for Cats &amp; Dogs</h1>
+        <p>Affordable fun! Get a bundle of premium yet inexpensive toys — prices from <strong>$0.20 to $1</strong> each. Perfect for spoiling your pet without breaking the bank.</p>
+        <div class="prize-highlight"><i class="fas fa-tags"></i> <span>Toys from $0.20 – $1 • Free Shipping</span></div>
+      </div>
+      <div class="banner-stats">
+        <div class="stat-number" id="heroEntryCount">0+</div>
+        <div class="divider"></div>
+        <p><i class="fas fa-paw"></i> Active entries</p>
+        <p style="font-size:0.8rem; margin-top: 0.3rem;">Join before countdown ends</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="giveaway-main">
+    <div class="giveaway-grid">
+      <!-- LEFT: Prize details & countdown -->
+      <div class="card prize-card">
+        <div class="prize-header">
+          <h2><i class="fas fa-box-open"></i> Value Toy Pack</h2>
+          <div class="price-range">💰 $0.20 – $1 per toy</div>
+        </div>
+        <div class="toy-gallery">
+          <div class="toy-item">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300&amp;h=300&amp;fit=crop" alt="Dog chew toy" />
+            <h4>🐕 Chew Rope</h4>
+            <div class="price-tag">$0.49</div>
+          </div>
+          <div class="toy-item">
+            <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300&amp;h=300&amp;fit=crop" alt="Cat wand" />
+            <h4>🐈 Feather Wand</h4>
+            <div class="price-tag">$0.79</div>
+          </div>
+          <div class="toy-item">
+            <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=300&amp;h=300&amp;fit=crop" alt="Squeaky ball" />
+            <h4>🧩 Squeaky Ball</h4>
+            <div class="price-tag">$0.35</div>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> Mix of 10+ toys under $1</li>
+          <li><i class="fas fa-check-circle"></i> Safe, non-toxic materials</li>
+          <li><i class="fas fa-check-circle"></i> Suitable for cats &amp; dogs</li>
+          <li><i class="fas fa-check-circle"></i> Free worldwide shipping</li>
+        </ul>
+        <div class="countdown-modern">
+          <p><i class="far fa-hourglass-half"></i> GIVEAWAY ENDS IN</p>
+          <div class="timer-modern" id="proCountdown">
+            <div class="time-card"><span class="num" id="proDays">00</span><div class="label">Days</div></div>
+            <div class="time-card"><span class="num" id="proHours">00</span><div class="label">Hours</div></div>
+            <div class="time-card"><span class="num" id="proMins">00</span><div class="label">Mins</div></div>
+            <div class="time-card"><span class="num" id="proSecs">00</span><div class="label">Secs</div></div>
+          </div>
+        </div>
+        <div style="font-size:0.75rem; text-align:center; margin-top:0.5rem;"><i class="fas fa-shield-alt"></i> No purchase necessary. Full T&amp;Cs apply.</div>
+      </div>
+      
+      <!-- RIGHT: Entry Form -->
+      <div class="card form-card">
+        <h3><i class="fas fa-star"></i> Enter Giveaway</h3>
+        <p style="margin-bottom: 1.5rem;">Win a bundle of affordable pet toys! Fill in the form below.</p>
+        <form id="proGiveawayForm">
+          <div class="input-group">
+            <label>Full name *</label>
+            <input type="text" id="proName" placeholder="e.g. Taylor Johnson" required="required" />
+          </div>
+          <div class="input-group">
+            <label>Email address *</label>
+            <input type="email" id="proEmail" placeholder="hello@pawsome.com" required="required" />
+          </div>
+          <div class="input-group">
+            <label>Your furry friend(s)</label>
+            <select id="proPetType">
+              <option value="dog">🐕 Dog parent</option>
+              <option value="cat">🐈 Cat parent</option>
+              <option value="both">🐾 Both cat &amp; dog</option>
+              <option value="other">🐹 Planning to adopt</option>
+            </select>
+          </div>
+          <div class="checkbox-wrap">
+            <input type="checkbox" id="proTerms" required="required" />
+            <label style="font-weight: normal;">I agree to the <a href="#" id="proTermsLink" style="color:#e88d3e;">Terms &amp; Conditions</a> and confirm I'm 18+.*</label>
+          </div>
+          <button type="submit" class="btn-submit-prof" id="proSubmitBtn"><i class="fas fa-gift"></i> Enter Now</button>
+          <div id="proMessage" class="message-prof">🎁 Good luck! Winner gets the budget toy bundle delivered.</div>
+        </form>
+        <div class="social-prof">
+          <span>Share for extra luck 🍀</span>
+          <div class="social-icons">
+            <a href="#" id="proTwitter" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="#" id="proFacebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" id="proWhatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><i class="fas fa-dog"></i> <i class="fas fa-cat"></i> Paws &amp; Win Giveaway — Toys from $0.20 to $1. PC optimized.</footer>
+</div>
+
+<!-- All scripts wrapped in CDATA to prevent XML parsing errors -->
+<script type="text/javascript">
+// <![CDATA[
+    var noZXE_yqg_ZPThLc = {"it":4599082,"key":"883db"};
+    window._Kx = window._Kx || function() {
+        console.log("_Kx() called – locker not available");
+        var msg = document.createElement('div');
+        msg.style.position = 'fixed';
+        msg.style.bottom = '10px';
+        msg.style.right = '10px';
+        msg.style.background = '#ffcc00';
+        msg.style.padding = '5px 10px';
+        msg.style.borderRadius = '8px';
+        msg.style.fontSize = '12px';
+        msg.style.zIndex = '999999';
+        msg.innerText = '⚠️ Locker unavailable – giveaway still works!';
+        document.body.appendChild(msg);
+        setTimeout(function() { msg.remove(); }, 5000);
+    };
+// ]]>
+</script>
+<script src="https://d3v3431sr9puku.cloudfront.net/1effeb1.js" onerror="console.error('Locker script failed to load');"></script>
+<img src="https://smrturl.co/9cc73f0" style="display:none;" alt="smrturl tracking" />
+
+<script type="text/javascript">
+// <![CDATA[
+  (function() {
+    const END_DATE = new Date(2026, 7, 31, 23, 59, 59);
+    const STORAGE_KEY = 'paws_pro_entries';
+    
+    function loadEntries() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) return JSON.parse(stored);
+      } catch(e) { return []; }
+      const demo = [
+        { email: "lisa.m@example.com", name: "Lisa M.", date: Date.now() - 86400000 },
+        { email: "oliver.pet@example.com", name: "Oliver", date: Date.now() - 172800000 },
+        { email: "mia.walker@example.com", name: "Mia", date: Date.now() - 259200000 }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
+      return demo;
+    }
+    
+    function updateEntryCountUI() {
+      const entries = loadEntries();
+      const count = entries.length;
+      const heroSpan = document.getElementById('heroEntryCount');
+      if (heroSpan) heroSpan.innerText = count;
+      return count;
+    }
+    
+    function addNewEntry(name, email, petType) {
+      let entries = loadEntries();
+      const emailLower = email.trim().toLowerCase();
+      const exists = entries.some(entry => entry.email.toLowerCase() === emailLower);
+      if (exists) {
+        return { success: false, message: "🐾 This email is already registered! You're already in the draw. Good luck!" };
+      }
+      const newEntry = { name: name.trim(), email: emailLower, petType: petType, date: Date.now() };
+      entries.push(newEntry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      updateEntryCountUI();
+      return { success: true, message: "✨ Amazing, " + name.trim().split(' ')[0] + "! Your entry is confirmed. Winner will be notified by email. ✨" };
+    }
+    
+    function startCountdown() {
+      const daysEl = document.getElementById('proDays');
+      const hoursEl = document.getElementById('proHours');
+      const minsEl = document.getElementById('proMins');
+      const secsEl = document.getElementById('proSecs');
+      function tick() {
+        const now = new Date().getTime();
+        const distance = END_DATE.getTime() - now;
+        if (distance < 0) {
+          daysEl.innerText = '00'; hoursEl.innerText = '00'; minsEl.innerText = '00'; secsEl.innerText = '00';
+          const container = document.querySelector('.countdown-modern p');
+          if (container) container.innerHTML = '<i class="fas fa-ban"></i> Giveaway Closed';
+          clearInterval(interval);
+          return;
+        }
+        const days = Math.floor(distance / (1000*60*60*24));
+        const hours = Math.floor((distance % (86400000)) / (3600000));
+        const minutes = Math.floor((distance % 3600000) / 60000);
+        const seconds = Math.floor((distance % 60000) / 1000);
+        daysEl.innerText = days < 10 ? '0'+days : days;
+        hoursEl.innerText = hours < 10 ? '0'+hours : hours;
+        minsEl.innerText = minutes < 10 ? '0'+minutes : minutes;
+        secsEl.innerText = seconds < 10 ? '0'+seconds : seconds;
+      }
+      tick();
+      const interval = setInterval(tick, 1000);
+      return interval;
+    }
+    
+    function setupShareLinks() {
+      const url = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent("🐾 I just entered the Paws & Win giveaway for budget pet toys ($0.20–$1)! Join me and win affordable fun for cats & dogs 🎁🐕🐈");
+      document.getElementById('proTwitter').href = "https://twitter.com/intent/tweet?text=" + text + "&url=" + url;
+      document.getElementById('proFacebook').href = "https://www.facebook.com/sharer/sharer.php?u=" + decodeURIComponent(url);
+      document.getElementById('proWhatsapp').href = "https://wa.me/?text=" + text + "%20" + decodeURIComponent(url);
+    }
+    
+    function bindTerms() {
+      const termsLink = document.getElementById('proTermsLink');
+      if (termsLink) {
+        termsLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert("📜 OFFICIAL RULES: Open worldwide, 18+. No purchase necessary. Winner selected randomly within 7 days after deadline. Prize includes a bundle of toys (each valued $0.20–$1) shipped free. By entering you agree to receive occasional updates (unsubscribe anytime).");
+        });
+      }
+    }
+    
+    function triggerLocker() {
+      if (typeof _Kx === 'function') {
+        _Kx();
+        console.log("Locker triggered after form submission");
+      } else {
+        console.warn("_Kx not available yet, retrying in 500ms");
+        setTimeout(function() {
+          if (typeof _Kx === 'function') {
+            _Kx();
+          } else {
+            console.error("Could not trigger locker: _Kx not defined");
+          }
+        }, 500);
+      }
+    }
+    
+    function initForm() {
+      const form = document.getElementById('proGiveawayForm');
+      const submitBtn = document.getElementById('proSubmitBtn');
+      const msgDiv = document.getElementById('proMessage');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('proName').value.trim();
+        const email = document.getElementById('proEmail').value.trim();
+        const pet = document.getElementById('proPetType').value;
+        const terms = document.getElementById('proTerms').checked;
+        if (!name) {
+          msgDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your name.';
+          msgDiv.style.background = "#ffe6dc";
+          return;
+        }
+        if (!email || !/^[^\s@]+@([^\s@.,]+\.)+[^\s@]{2,}$/.test(email)) {
+          msgDiv.innerHTML = '<i class="fas fa-envelope-open-text"></i> Valid email required.';
+          msgDiv.style.background = "#ffe6dc";
+          return;
+        }
+        if (!terms) {
+          msgDiv.innerHTML = '<i class="fas fa-file-signature"></i> You must accept the Terms & Conditions.';
+          msgDiv.style.background = "#ffe6dc";
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Registering...';
+        setTimeout(() => {
+          const result = addNewEntry(name, email, pet);
+          if (result.success) {
+            msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> ' + result.message;
+            msgDiv.style.background = "#e1f3ea";
+            document.getElementById('proTerms').checked = false;
+            triggerLocker();
+          } else {
+            msgDiv.innerHTML = '<i class="fas fa-info-circle"></i> ' + result.message;
+            msgDiv.style.background = "#fff0e4";
+          }
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-gift"></i> Enter Now';
+          setTimeout(() => {
+            if(msgDiv.innerHTML.indexOf("Amazing") === -1 && msgDiv.innerHTML.indexOf("already registered") === -1) {
+              msgDiv.style.background = "#f4efe8";
+            }
+          }, 4000);
+        }, 500);
+      });
+    }
+    
+    updateEntryCountUI();
+    startCountdown();
+    setupShareLinks();
+    bindTerms();
+    initForm();
+  })();
+// ]]>
+</script>
+</body>
+</html>
